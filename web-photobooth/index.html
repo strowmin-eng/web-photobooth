@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Photobooth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Mini Photobooth</h1>
+    <p class="subtitle">Ambil 3 foto berurutan dan unduh strip-nya!</p>
+
+    <!-- Area Kamera -->
+    <div class="camera-wrapper">
+      <video id="video" autoplay playsinline></video>
+      <div id="countdown" class="countdown hidden">3</div>
+      <div id="flash" class="flash"></div>
+    </div>
+
+    <!-- Kontrol -->
+    <div class="controls">
+      <select id="filterSelect">
+        <option value="none">Filter: Normal</option>
+        <option value="grayscale(100%)">Filter: Hitam Putih</option>
+        <option value="sepia(80%)">Filter: Sepia</option>
+        <option value="contrast(120%) saturate(130%)">Filter: Cerah / Pop</option>
+      </select>
+
+      <select id="frameSelect">
+        <option value="white">Frame: Putih Klasik</option>
+        <option value="pink">Frame: Pink Strawberry</option>
+        <option value="blue">Frame: Sky Cloud</option>
+        <option value="cream">Frame: Butter Cream</option>
+        <option value="matcha">Frame: Matcha Cute</option>
+      </select>
+
+      <button id="mirrorBtn" class="btn-secondary">Mirror: ON</button>
+      <button id="startBtn" class="btn-primary">Mulai Foto (3x)</button>
+    </div>
+
+    <!-- Canvas tersembunyi untuk menggabungkan foto -->
+    <canvas id="canvas" class="hidden"></canvas>
+
+    <!-- Area Hasil Foto Strip -->
+    <div id="resultSection" class="result-section hidden">
+      <h2>Hasil Fotomu</h2>
+      <img id="resultImg" alt="Hasil Photobooth">
+      <div class="controls">
+        <a id="downloadBtn" class="btn-primary" download="photobooth-strip.png">Unduh Strip</a>
+        <button id="retakeBtn" class="btn-secondary">Ulangi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
